@@ -1,0 +1,540 @@
+{
+  "info": {
+    "_postman_id": "ced40048-f9e7-4703-bfac-ba84816e583f",
+    "name": "Дипломная работа API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54485970",
+    "_collection_link": "https://go.postman.co/collection/54485970-ced40048-f9e7-4703-bfac-ba84816e583f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Позитивные тест-кейсы",
+      "item": [
+        {
+          "name": "Получить актуальный user-agent (os=win)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/browser/latest-useragent?os=win",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "browser",
+                "latest-useragent"
+              ],
+              "query": [
+                {
+                  "key": "os",
+                  "value": "win"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Массовое изменение имён профилей",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "[\r\n  {\r\n    \"profileId\": \"6b0bd87af1e7532cfb4f25db\",\r\n    \"name\": \"API_Test_Profile_14\"\r\n  },\r\n  {\r\n    \"profileId\": \"6b0bd7709c7e8275bdd15f9c\",\r\n    \"name\": \"API_Test_Profile_13\"\r\n  }\r\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/browser/name/many",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "browser",
+                "name",
+                "many"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Обновить прокси для нескольких профилей",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"profileIds\": [\r\n    \"6b0bd87af1e7532cfb4f25db\",\r\n    \"6b0bd8709c7e8275bdd15f9c\"\r\n  ],\r\n  \"proxy\": {\r\n    \"mode\": \"gologin\",\r\n    \"autoProxyRegion\": \"us\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/browser/proxy/many/v2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "browser",
+                "proxy",
+                "many",
+                "v2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Экспорт профилей",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"browsersIds\": [\r\n    \"6b0bd87af1e7532cfb4f25db\",\r\n    \"6b0bd8709c7e8275bdd15f9c\"\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/browser/browsers.csv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "browser",
+                "browsers.csv"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Импорт профилей",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"dataProfiles\": \"_id,name,notes,proxy,os,isM1,timezone.enabled,timezone.fillBasedOnIp,timezone.timezone,geolocation.accuracy,geolocation.customize,geolocation.enabled,geolocation.fillBasedOnIp,geolocation.latitude,geolocation.longitude,geolocation.mode,cookies,webGLMetadata.renderer,webGLMetadata.vendor,proxy.autoProxyRegion,proxy.torProxyRegion,bookmarks.bookmark_bar,bookmarks.other,bookmarks.synced,androidDeviceFingerprintId,archivedProxy._id,archivedProxy.country,archivedProxy.name,audioContext.mode,audioContext.noise,autoLang,bookmarks,browserType,canvas.mode,canvas.noise,chromeExtensions,clientRects.mode,clientRects.noise,devicePixelRatio,dns,extensions.enabled,extensions.preloadCustom,facebookAccountData.date,facebookAccountData.email,facebookAccountData.fb2faToolUrl,facebookAccountData.fbIdAccount,facebookAccountData.fbUrl,facebookAccountData.googleDriveUrl,facebookAccountData.notParsedData,facebookAccountData.password,facebookAccountData.token,facebookAccountData.uaVersion,fonts.enableDomRect,fonts.enableMasking,fonts.families,geolocation.isCustomCoordinates,googleServicesEnabled,imagesEnabled,isAutoGenerated,isBookmarksSynced,launchArguments,lockEnabled,mediaAutoplayEnabled,mediaDevices.audioInputs,mediaDevices.audioOutputs,mediaDevices.enableMasking,mediaDevices.uid,mediaDevices.videoInputs,navigator.defaultResolution,navigator.defaultUserAgent,navigator.deviceMemory,navigator.hardwareConcurrency,navigator.language,navigator.maxTouchPoints,navigator.platform,navigator.resolution,navigator.userAgent,osSpec,plugins.enableFlash,plugins.enableVulnerable,proxy.changeIpUrl,proxy.customName,proxy.id,proxy.isStatic,proxyEnabled,remoteInstResources.cpu,remoteInstResources.ram,startUrl,storage.bookmarks,storage.enableExternalExtensions,storage.extensions,storage.history,storage.indexedDb,storage.local,storage.passwords,storage.session,updateUALastChosenBrowserV,userChromeExtensions,webGL.getClientRectsNoise,webGL.mode,webGL.noise,webGLMetadata.mode,webGpu.api,webGpu.supportedAdapters,webRTC.customize,webRTC.enable,webRTC.enabled,webRTC.fillBasedOnIp,webRTC.isEmptyIceList,webRTC.localIpMasking,webRTC.localIps,webRTC.mode,webRTC.publicIp,webglParams.antialiasing,webglParams.extensions,webglParams.glCanvas,webglParams.glParamValues,webglParams.shaiderPrecisionFormat,webglParams.supportedFunctions,webglParams.textureMaxAnisotropyExt\r\n\"6b0bd87af1e7532cfb4f25db\",API_Test_Profile_14,,,mac,,true,true,,10,true,true,true,0,0,prompt,\"[{\"\"url\"\":\"\"http://google.com/\"\",\"\"name\"\":\"\"SEARCH_SAMESITE\"\",\"\"value\"\":\"\"CgQIsqIB\"\",\"\"domain\"\":\"\".google.com\"\",\"\"path\"\":\"\"/\"\",\"\"session\"\":false,\"\"hostOnly\"\":false,\"\"secure\"\":false,\"\"httpOnly\"\":false,\"\"sameSite\"\":\"\"strict\"\",\"\"expirationDate\"\":1811490677.4213378,\"\"creationDate\"\":1795938677.4213378},{\"\"url\"\":\"\"https://google.com/\"\",\"\"name\"\":\"\"__Secure-ENID\"\",\"\"value\"\":\"\"CpECCAISwwEBY3DFeoYGrYyhCiaeEqamnfv-yYAtkLFWN0UKdeVRLWt77pcTJIU1emWagO5MzaMXqOYlh7jBmaed4_O2NrDo65eckn9apppgMU8bW83JG5J-GVXjmhQNRSrxe388QiWvvntTLfRZJagz9DR5o-hia9fXzTpUvNC_GRGO6-1us3kSZeKSDaQOPA_etdiqYN3Xv1_hQpkyFF8sOkzG4YB961CAdBbXNd3GoebyHzK6Om9T8kRbt7hmGngWxjsQUrNWZpsoAjJFAfsI_GosJtjqkh-sh4eZI9jxXQrM4qPKqHJWiowt_dRpVkoPht7U_F_Ozxv3bhxGwmri_sGmn1ESdU2XUtEsonwv5NgL\"\",\"\"domain\"\":\"\".google.com\"\",\"\"path\"\":\"\"/\"\",\"\"session\"\":false,\"\"hostOnly\"\":false,\"\"secure\"\":true,\"\"httpOnly\"\":true,\"\"sameSite\"\":\"\"lax\"\",\"\"expirationDate\"\":1830125375.421533,\"\"creationDate\"\":1795938677.421533},{\"\"url\"\":\"\"http://pixelscan.net/\"\",\"\"name\"\":\"\"_ga\"\",\"\"value\"\":\"\"GA1.1.1272830136.1795938693\"\",\"\"domain\"\":\"\".pixelscan.net\"\",\"\"path\"\":\"\"/\"\",\"\"session\"\":false,\"\"hostOnly\"\":false,\"\"secure\"\":false,\"\"httpOnly\"\":false,\"\"sameSite\"\":\"\"unspecified\"\",\"\"expirationDate\"\":1830499665.6245527,\"\"creationDate\"\":1795938693.4026856},{\"\"url\"\":\"\"http://pixelscan.net/\"\",\"\"name\"\":\"\"_ga_ZH1CYL80NM\"\",\"\"value\"\":\"\"GS2.1.s1795938693$o1$g1$t1795939712$j13$l0$h0\"\",\"\"domain\"\":\"\".pixelscan.net\"\",\"\"path\"\":\"\"/\"\",\"\"session\"\":false,\"\"hostOnly\"\":false,\"\"secure\"\":false,\"\"httpOnly\"\":false,\"\"sameSite\"\":\"\"unspecified\"\",\"\"expirationDate\"\":1830499712.122504,\"\"creationDate\"\":1795939712.1225214}]\",\"ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)\",Google Inc. (Apple),us,us,\"{\"\"children\"\":[{\"\"name\"\":\"\"Google\"\",\"\"type\"\":\"\"url\"\",\"\"url\"\":\"\"https://google.com\"\"}],\"\"name\"\":\"\"Bookmarks bar\"\",\"\"type\"\":\"\"folder\"\"}\",\"{\"\"children\"\":[],\"\"name\"\":\"\"Other bookmarks\"\",\"\"type\"\":\"\"folder\"\"}\",\"{\"\"children\"\":[],\"\"name\"\":\"\"Mobile bookmarks\"\",\"\"type\"\":\"\"folder\"\"}\",,,,,noise,9.604101543229e-8,true,,chrome,off,0.13308279,[\"nkbihfbeogaeaoehlefnkodbefgpgknn\"],off,3.42841,2,,true,true,,,,,,,[object Object],,,,true,true,\"[\"\"American Typewriter\"\",\"\"Amiri\"\",\"\"Andale Mono\"\",\"\"Apple Braille\"\",\"\"Apple Chancery\"\",\"\"Apple Color Emoji\"\",\"\"Apple SD Gothic Neo\"\",\"\"Apple Symbols\"\",\"\"AppleGothic\"\",\"\"AppleMyungjo\"\",\"\"Arial\"\",\"\"Arial Baltic\"\",\"\"Arial Black\"\",\"\"Arial CE\"\",\"\"Arial Cyr\"\",\"\"Arial Greek\"\",\"\"Arial Hebrew\"\",\"\"Arial MT\"\",\"\"Arial Narrow\"\",\"\"Arial Rounded MT Bold\"\",\"\"Arial TUR\"\",\"\"Arial Unicode MS\"\",\"\"Athelas\"\",\"\"Avenir\"\",\"\"Avenir Next\"\",\"\"Avenir Next Condensed\"\",\"\"Ayuthaya\"\",\"\"Bangla MN\"\",\"\"Bangla Sangam MN\"\",\"\"Baskerville\"\",\"\"Baskerville Old Face\"\",\"\"Beirut\"\",\"\"Bodoni 72\"\",\"\"Bodoni 72 Oldstyle\"\",\"\"Bodoni 72 Smallcaps\"\",\"\"Bodoni MT\"\",\"\"Bodoni MT Black\"\",\"\"Bodoni MT Condensed\"\",\"\"Bodoni MT Poster Compressed\"\",\"\"Carrois Gothic SC\"\",\"\"Chalkboard\"\",\"\"Chalkboard SE\"\",\"\"Chalkduster\"\",\"\"Charter\"\",\"\"Charter BT\"\",\"\"Charter Bd BT\"\",\"\"Cochin\"\",\"\"Comic Sans MS\"\",\"\"Copperplate Gothic\"\",\"\"Copperplate Gothic Bold\"\",\"\"Copperplate Gothic Light\"\",\"\"Corsiva Hebrew\"\",\"\"Courier\"\",\"\"Courier New Baltic\"\",\"\"Courier New Cyr\"\",\"\"Courier New Greek\"\",\"\"Courier New TUR\"\",\"\"DIN Alternate\"\",\"\"DIN Condensed\"\",\"\"Damascus\"\",\"\"Dancing Script\"\",\"\"David\"\",\"\"DejaVu Sans\"\",\"\"DejaVu Sans Condensed\"\",\"\"DejaVu Sans Mono\"\",\"\"DejaVu Serif\"\",\"\"DejaVu Serif Condensed\"\",\"\"Devanagari MT\"\",\"\"Devanagari Sangam MN\"\",\"\"Didot\"\",\"\"Diwan Kufi\"\",\"\"Diwan Thuluth\"\",\"\"Droid Sans\"\",\"\"Droid Sans Mono\"\",\"\"Euphemia\"\",\"\"Euphemia UCAS\"\",\"\"Farah\"\",\"\"Farisi\"\",\"\"Futura\"\",\"\"Futura Bk BT\"\",\"\"Futura Lt BT\"\",\"\"Futura Md BT\"\",\"\"FuturaBlack BT\"\",\"\"Geeza Pro\"\",\"\"Geneva\"\",\"\"Georgia\"\",\"\"Gill Sans\"\",\"\"Gill Sans MT\"\",\"\"Gill Sans MT Condensed\"\",\"\"Gill Sans Ultra Bold\"\",\"\"Gill Sans Ultra Bold Condensed\"\",\"\"Gujarati Sangam MN\"\",\"\"Gurmukhi MN\"\",\"\"Gurmukhi Sangam MN\"\",\"\"Heiti SC\"\",\"\"Heiti TC\"\",\"\"Helvetica\"\",\"\"Helvetica Neue\"\",\"\"Herculanum\"\",\"\"Hiragino Kaku Gothic Pro\"\",\"\"Hiragino Kaku Gothic ProN\"\",\"\"Hiragino Kaku Gothic ProN\"\",\"\"Hiragino Kaku Gothic StdN\"\",\"\"Hiragino Maru Pro\"\",\"\"Hiragino Maru ProN\"\",\"\"Hiragino Mincho Pro\"\",\"\"Hiragino Mincho ProN\"\",\"\"Hiragino Sans\"\",\"\"Hiragino Sans GB\"\",\"\"Hoefler Text\"\",\"\"ITF Devanagari\"\",\"\"ITF Devanagari, Marathi\"\",\"\"Impact\"\",\"\"InaiMathi\"\",\"\"Iowan Old Style\"\",\"\"Kailasa\"\",\"\"Kannada MN\"\",\"\"Kannada Sangam MN\"\",\"\"Kefa\"\",\"\"Khmer MN\"\",\"\"Khmer Sangam MN\"\",\"\"Kohinoor Bangla\"\",\"\"Kohinoor Devanagari\"\",\"\"Kohinoor Telugu\"\",\"\"Kokonor\"\",\"\"Krungthep\"\",\"\"KufiStandartGK\"\",\"\"Lao MN\"\",\"\"Lao Sangam MN\"\",\"\"Lao UI\"\",\"\"Liberation Mono\"\",\"\"Liberation Sans\"\",\"\"Liberation Sans Narrow\"\",\"\"Liberation Serif\"\",\"\"Lucida Grande\"\",\"\"Luminari\"\",\"\"Malayalam MN\"\",\"\"Malayalam Sangam MN\"\",\"\"Marion\"\",\"\"Marker Felt\"\",\"\"Menlo\"\",\"\"Microsoft Sans Serif\"\",\"\"Mishafi\"\",\"\"Mishafi Gold\"\",\"\"Monaco\"\",\"\"Mshtakan\"\",\"\"Muanmar MN\"\",\"\"Muanmar Sangam MN\"\",\"\"Muna\"\",\"\"Nadeem\"\",\"\"New Peninim MT\"\",\"\"Noteworthy\"\",\"\"Noto Kufi Arabic\"\",\"\"Noto Nastaliq Urdu\"\",\"\"Optima\"\",\"\"Oriya MN\"\",\"\"Oriya Sangam MN\"\",\"\"PT Mono\"\",\"\"PT Mono Caption\"\",\"\"PT Sans\"\",\"\"PT Sans Narrow\"\",\"\"PT Serif\"\",\"\"PT Serif Caption\"\",\"\"Palatino\"\",\"\"Palatino Linotype\"\",\"\"Papyrus\"\",\"\"Phosphate\"\",\"\"PingFang HK\"\",\"\"PingFang SC\"\",\"\"PingFang TC\"\",\"\"Plantagenet Cherokee\"\",\"\"Raanana\"\",\"\"Roboto\"\",\"\"Roboto Black\"\",\"\"Roboto Light\"\",\"\"Roboto Medium\"\",\"\"Roboto Thin\"\",\"\"Rockwell\"\",\"\"STIXGeneral\"\",\"\"STIXIntegralsD\"\",\"\"STIXIntegralsSm\"\",\"\"STIXIntegralsUp\"\",\"\"STIXIntegralsUpD\"\",\"\"STIXIntegralsUpSm\"\",\"\"STIXNoneUnicode\"\",\"\"STIXSizeFiveSym\"\",\"\"STIXSizeFourSym\"\",\"\"STIXSizeOneSym\"\",\"\"STIXSizeThreeSym\"\",\"\"STIXSizeTwoSym\"\",\"\"STIXVariants\"\",\"\"STSong\"\",\"\"Sana\"\",\"\"Sathu\"\",\"\"Savoye LET\"\",\"\"Seravek\"\",\"\"Shree Devanagari 714\"\",\"\"SignPainter\"\",\"\"Silom\"\",\"\"Sinhala MN\"\",\"\"Sinhala Sangam MN\"\",\"\"Skia\"\",\"\"Snell Roundhand\"\",\"\"Songti SC\"\",\"\"Songti TC\"\",\"\"Source Code Pro\"\",\"\"Source Code Pro Black\"\",\"\"Source Code Pro Extra Light\"\",\"\"Source Code Pro Light\"\",\"\"Source Code Pro Medium\"\",\"\"Source Code Pro Semibold\"\",\"\"Source Sans Pro\"\",\"\"Source Sans Pro Black\"\",\"\"Source Sans Pro Extra Light\"\",\"\"Source Sans Pro Light\"\",\"\"Source Sans Pro Semibold\"\",\"\"Source Serif Pro\"\",\"\"Source Serif Pro Black\"\",\"\"Source Serif Pro Extra Light\"\",\"\"Source Serif Pro Light\"\",\"\"Source Serif Pro Semibold\"\",\"\"Sukhumvit Set\"\",\"\"Superclarendon\"\",\"\"Symbol\"\",\"\"Tahoma\"\",\"\"Tamil MN\"\",\"\"Tamil Sangam MN\"\",\"\"Telugu MN\"\",\"\"Telugu Sangam MN\"\",\"\"Thonburi\"\",\"\"Times New Roman\"\",\"\"Times New Roman Baltic\"\",\"\"Times New Roman CE\"\",\"\"Times New Roman Cyr\"\",\"\"Times New Roman Greek\"\",\"\"Times New Roman TUR\"\",\"\"Trattatello\"\",\"\"Trebuchet MS\"\",\"\"Verdana\"\",\"\"Waseem\"\",\"\"Webdings\"\",\"\"Wingdings\"\",\"\"Wingdings 2\"\",\"\"Wingdings 3\"\",\"\"Zapfino\"\"]\",,true,true,,true,,true,true,1,1,true,b5175a11d19942988da71d5bd664d70fc12e3008690c4377bec24e6ba5,1,2560x1600,\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.39 Safari/537.36\",16,10,\"en-US,en;q=0.9,es;q=0.8\",0,MacIntel,2560x1600,\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.8103.39 Safari/537.36\",M1,true,true,,,,,true,,,,true,false,true,true,false,true,true,true,157.0.8103.39,[],3.42841,off,76.524,mask,\"{\"\"gpu\"\":true,\"\"adapter\"\":true,\"\"compat\"\":true,\"\"device\"\":true,\"\"context\"\":true,\"\"offscreen\"\":true,\"\"twoD\"\":true}\",\"{\"\"fallback\"\":null,\"\"highPerformance\"\":{\"\"info\"\":{\"\"architecture\"\":\"\"common-3\"\",\"\"description\"\":\"\"\"\",\"\"device\"\":\"\"\"\",\"\"isFallbackAdapter\"\":false,\"\"subgroupMinSize\"\":32,\"\"vendor\"\":\"\"apple\"\"},\"\"limits\"\":{\"\"maxBindGroups\"\":4,\"\"maxBindGroupsPlusVertexBuffers\"\":24,\"\"maxBindingsPerBindGroup\"\":1000,\"\"maxBufferSize\"\":4294967292,\"\"maxColorAttachmentBytesPerSample\"\":128,\"\"maxColorAttachments\"\":8,\"\"maxComputeInvocationsPerWorkgroup\"\":1024,\"\"maxComputeWorkgroupSizeX\"\":1024,\"\"maxComputeWorkgroupSizeY\"\":1024,\"\"maxComputeWorkgroupSizeZ\"\":64,\"\"maxComputeWorkgroupStorageSize\"\":32768,\"\"maxComputeWorkgroupsPerDimension\"\":65535,\"\"maxDynamicStorageBuffersPerPipelineLayout\"\":8,\"\"maxDynamicUniformBuffersPerPipelineLayout\"\":10,\"\"maxInterStageShaderVariables\"\":28,\"\"maxSampledTexturesPerShaderStage\"\":48,\"\"maxSamplersPerShaderStage\"\":16,\"\"maxStorageBufferBindingSize\"\":4294967292,\"\"maxStorageBuffersPerShaderStage\"\":10,\"\"maxStorageTexturesPerShaderStage\"\":8,\"\"maxTextureArrayLayers\"\":2048,\"\"maxTextureDimension1D\"\":16384,\"\"maxTextureDimension2D\"\":16384,\"\"maxTextureDimension3D\"\":2048,\"\"maxUniformBufferBindingSize\"\":65536,\"\"maxUniformBuffersPerShaderStage\"\":12,\"\"maxVertexAttributes\"\":30,\"\"maxVertexBufferArrayStride\"\":2048,\"\"maxVertexBuffers\"\":8,\"\"minStorageBufferOffsetAlignment\"\":256,\"\"minUniformBufferOffsetAlignment\"\":256},\"\"features\"\":[\"\"depth32float-stencil8\"\",\"\"rg11b10ufloat-renderable\"\",\"\"texture-formats-tier1\"\",\"\"bgra8unorm-storage\"\",\"\"texture-compression-bc\"\",\"\"dual-source-blending\"\",\"\"core-features-and-limits\"\",\"\"float32-filterable\"\",\"\"indirect-first-instance\"\",\"\"texture-compression-astc-sliced-3d\"\",\"\"float32-blendable\"\",\"\"texture-compression-astc\"\",\"\"texture-compression-etc2\"\",\"\"depth-clip-control\"\",\"\"texture-compression-bc-sliced-3d\"\",\"\"timestamp-query\"\",\"\"texture-formats-tier2\"\",\"\"shader-f16\"\",\"\"clip-distances\"\",\"\"primitive-index\"\",\"\"texture-component-swizzle\"\",\"\"subgroups\"\"],\"\"textureFormatCapabilities\"\":[\"\"r8unorm\"\",\"\"r8snorm\"\",\"\"r8uint\"\",\"\"r8sint\"\",\"\"r16uint\"\",\"\"r16sint\"\",\"\"r16float\"\",\"\"rg8unorm\"\",\"\"rg8snorm\"\",\"\"rg8uint\"\",\"\"rg8sint\"\",\"\"r32uint\"\",\"\"r32sint\"\",\"\"r32float\"\",\"\"rg16uint\"\",\"\"rg16sint\"\",\"\"rg16float\"\",\"\"rgba8unorm\"\",\"\"rgba8unorm-srgb\"\",\"\"rgba8snorm\"\",\"\"rgba8uint\"\",\"\"rgba8sint\"\",\"\"bgra8unorm\"\",\"\"bgra8unorm-srgb\"\",\"\"rgb9e5ufloat\"\",\"\"rgb10a2unorm\"\",\"\"rg11b10ufloat\"\",\"\"rg32uint\"\",\"\"rg32sint\"\",\"\"rg32float\"\",\"\"rgba16uint\"\",\"\"rgba16sint\"\",\"\"rgba16float\"\",\"\"rgba32uint\"\",\"\"rgba32sint\"\",\"\"rgba32float\"\",\"\"stencil8\"\",\"\"depth16unorm\"\",\"\"depth24plus\"\",\"\"depth24plus-stencil8\"\",\"\"depth32float\"\",\"\"depth32float-stencil8\"\",\"\"bc1-rgba-unorm\"\",\"\"bc1-rgba-unorm-srgb\"\",\"\"bc2-rgba-unorm\"\",\"\"bc2-rgba-unorm-srgb\"\",\"\"bc3-rgba-unorm\"\",\"\"bc3-rgba-unorm-srgb\"\",\"\"bc4-r-unorm\"\",\"\"bc4-r-snorm\"\",\"\"bc5-rg-unorm\"\",\"\"bc5-rg-snorm\"\",\"\"bc6h-rgb-ufloat\"\",\"\"bc6h-rgb-float\"\",\"\"bc7-rgba-unorm\"\",\"\"bc7-rgba-unorm-srgb\"\",\"\"etc2-rgb8unorm\"\",\"\"etc2-rgb8unorm-srgb\"\",\"\"etc2-rgb8a1unorm\"\",\"\"etc2-rgb8a1unorm-srgb\"\",\"\"etc2-rgba8unorm\"\",\"\"etc2-rgba8unorm-srgb\"\",\"\"eac-r11unorm\"\",\"\"eac-r11snorm\"\",\"\"eac-rg11unorm\"\",\"\"eac-rg11snorm\"\",\"\"astc-4x4-unorm\"\",\"\"astc-4x4-unorm-srgb\"\",\"\"astc-5x4-unorm\"\",\"\"astc-5x4-unorm-srgb\"\",\"\"astc-5x5-unorm\"\",\"\"astc-5x5-unorm-srgb\"\",\"\"astc-6x5-unorm\"\",\"\"astc-6x5-unorm-srgb\"\",\"\"astc-6x6-unorm\"\",\"\"astc-6x6-unorm-srgb\"\",\"\"astc-8x5-unorm\"\",\"\"astc-8x5-unorm-srgb\"\",\"\"astc-8x6-unorm\"\",\"\"astc-8x6-unorm-srgb\"\",\"\"astc-8x8-unorm\"\",\"\"astc-8x8-unorm-srgb\"\",\"\"astc-10x5-unorm\"\",\"\"astc-10x5-unorm-srgb\"\",\"\"astc-10x6-unorm\"\",\"\"astc-10x6-unorm-srgb\"\",\"\"astc-10x8-unorm\"\",\"\"astc-10x8-unorm-srgb\"\",\"\"astc-10x10-unorm\"\",\"\"astc-10x10-unorm-srgb\"\",\"\"astc-12x10-unorm\"\",\"\"astc-12x10-unorm-srgb\"\",\"\"astc-12x12-unorm\"\",\"\"astc-12x12-unorm-srgb\"\"]}}\",true,true,true,true,true,false,[],alerted,,true,\"[\"\"EXT_clip_control\"\",\"\"EXT_color_buffer_float\"\",\"\"EXT_color_buffer_half_float\"\",\"\"EXT_conservative_depth\"\",\"\"EXT_depth_clamp\"\",\"\"EXT_disjoint_timer_query_webgl2\"\",\"\"EXT_float_blend\"\",\"\"EXT_polygon_offset_clamp\"\",\"\"EXT_render_snorm\"\",\"\"EXT_texture_compression_bptc\"\",\"\"EXT_texture_compression_rgtc\"\",\"\"EXT_texture_filter_anisotropic\"\",\"\"EXT_texture_mirror_clamp_to_edge\"\",\"\"EXT_texture_norm16\"\",\"\"KHR_parallel_shader_compile\"\",\"\"NV_shader_noperspective_interpolation\"\",\"\"OES_draw_buffers_indexed\"\",\"\"OES_sample_variables\"\",\"\"OES_shader_multisample_interpolation\"\",\"\"OES_texture_float_linear\"\",\"\"WEBGL_blend_func_extended\"\",\"\"WEBGL_clip_cull_distance\"\",\"\"WEBGL_compressed_texture_astc\"\",\"\"WEBGL_compressed_texture_etc\"\",\"\"WEBGL_compressed_texture_etc1\"\",\"\"WEBGL_compressed_texture_pvrtc\"\",\"\"WEBGL_compressed_texture_s3tc\"\",\"\"WEBGL_compressed_texture_s3tc_srgb\"\",\"\"WEBGL_debug_renderer_info\"\",\"\"WEBGL_debug_shaders\"\",\"\"WEBGL_lose_context\"\",\"\"WEBGL_multi_draw\"\",\"\"WEBGL_polygon_mode\"\",\"\"WEBGL_provoking_vertex\"\",\"\"WEBGL_render_shared_exponent\"\",\"\"WEBGL_stencil_texturing\"\"]\",webgl2,\"[{\"\"name\"\":\"\"ALIASED_LINE_WIDTH_RANGE\"\",\"\"value\"\":{\"\"0\"\":1,\"\"1\"\":1}},{\"\"name\"\":\"\"ALIASED_POINT_SIZE_RANGE\"\",\"\"value\"\":{\"\"0\"\":1,\"\"1\"\":511}},{\"\"name\"\":\"\"ALPHA_BITS\"\",\"\"value\"\":8},{\"\"name\"\":\"\"BLUE_BITS\"\",\"\"value\"\":8},{\"\"name\"\":\"\"DEPTH_BITS\"\",\"\"value\"\":24},{\"\"name\"\":\"\"GREEN_BITS\"\",\"\"value\"\":8},{\"\"name\"\":\"\"MAX_3D_TEXTURE_SIZE\"\",\"\"value\"\":2048},{\"\"name\"\":\"\"MAX_ARRAY_TEXTURE_LAYERS\"\",\"\"value\"\":2048},{\"\"name\"\":\"\"MAX_COLOR_ATTACHMENTS\"\",\"\"value\"\":8},{\"\"name\"\":\"\"MAX_COMBINED_FRAGMENT_UNIFORM_COMPONENTS\"\",\"\"value\"\":69632},{\"\"name\"\":\"\"MAX_COMBINED_TEXTURE_IMAGE_UNITS\"\",\"\"value\"\":32},{\"\"name\"\":\"\"MAX_COMBINED_UNIFORM_BLOCKS\"\",\"\"value\"\":32},{\"\"name\"\":\"\"MAX_COMBINED_VERTEX_UNIFORM_COMPONENTS\"\",\"\"value\"\":69632},{\"\"name\"\":\"\"MAX_CUBE_MAP_TEXTURE_SIZE\"\",\"\"value\"\":16384},{\"\"name\"\":\"\"MAX_DRAW_BUFFERS\"\",\"\"value\"\":8},{\"\"name\"\":\"\"MAX_FRAGMENT_INPUT_COMPONENTS\"\",\"\"value\"\":120},{\"\"name\"\":\"\"MAX_FRAGMENT_UNIFORM_BLOCKS\"\",\"\"value\"\":16},{\"\"name\"\":\"\"MAX_FRAGMENT_UNIFORM_COMPONENTS\"\",\"\"value\"\":4096},{\"\"name\"\":\"\"MAX_FRAGMENT_UNIFORM_VECTORS\"\",\"\"value\"\":1024},{\"\"name\"\":\"\"MAX_PROGRAM_TEXEL_OFFSET\"\",\"\"value\"\":7},{\"\"name\"\":\"\"MAX_RENDERBUFFER_SIZE\"\",\"\"value\"\":16384},{\"\"name\"\":\"\"MAX_SAMPLES\"\",\"\"value\"\":4},{\"\"name\"\":\"\"MAX_TEXTURE_IMAGE_UNITS\"\",\"\"value\"\":16},{\"\"name\"\":\"\"MAX_TEXTURE_LOD_BIAS\"\",\"\"value\"\":15},{\"\"name\"\":\"\"MAX_TEXTURE_SIZE\"\",\"\"value\"\":16384},{\"\"name\"\":\"\"MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS\"\",\"\"value\"\":128},{\"\"name\"\":\"\"MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS\"\",\"\"value\"\":4},{\"\"name\"\":\"\"MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS\"\",\"\"value\"\":4},{\"\"name\"\":\"\"MAX_UNIFORM_BLOCK_SIZE\"\",\"\"value\"\":16384},{\"\"name\"\":\"\"MAX_UNIFORM_BUFFER_BINDINGS\"\",\"\"value\"\":32},{\"\"name\"\":\"\"MAX_VARYING_COMPONENTS\"\",\"\"value\"\":120},{\"\"name\"\":\"\"MAX_VARYING_VECTORS\"\",\"\"value\"\":30},{\"\"name\"\":\"\"MAX_VERTEX_ATTRIBS\"\",\"\"value\"\":16},{\"\"name\"\":\"\"MAX_VERTEX_OUTPUT_COMPONENTS\"\",\"\"value\"\":120},{\"\"name\"\":\"\"MAX_VERTEX_TEXTURE_IMAGE_UNITS\"\",\"\"value\"\":16},{\"\"name\"\":\"\"MAX_VERTEX_UNIFORM_BLOCKS\"\",\"\"value\"\":16},{\"\"name\"\":\"\"MAX_VERTEX_UNIFORM_COMPONENTS\"\",\"\"value\"\":4096},{\"\"name\"\":\"\"MAX_VERTEX_UNIFORM_VECTORS\"\",\"\"value\"\":1024},{\"\"name\"\":\"\"MAX_VIEWPORT_DIMS\"\",\"\"value\"\":{\"\"0\"\":16384,\"\"1\"\":16384}},{\"\"name\"\":\"\"MIN_PROGRAM_TEXEL_OFFSET\"\",\"\"value\"\":-8},{\"\"name\"\":\"\"RED_BITS\"\",\"\"value\"\":8},{\"\"name\"\":\"\"RENDERER\"\",\"\"value\"\":\"\"WebKit WebGL\"\"},{\"\"name\"\":\"\"SHADING_LANGUAGE_VERSION\"\",\"\"value\"\":\"\"WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)\"\"},{\"\"name\"\":\"\"STENCIL_BITS\"\",\"\"value\"\":8},{\"\"name\"\":\"\"UNIFORM_BUFFER_OFFSET_ALIGNMENT\"\",\"\"value\"\":16},{\"\"name\"\":\"\"VENDOR\"\",\"\"value\"\":\"\"WebKit\"\"},{\"\"name\"\":\"\"VERSION\"\",\"\"value\"\":\"\"WebGL 2.0 (OpenGL ES 3.0 Chromium)\"\"}]\",highp/highp,\"[{\"\"name\"\":\"\"beginQuery\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"beginTransformFeedback\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"bindBufferBase\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"bindBufferRange\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"bindSampler\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"bindTransformFeedback\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"bindVertexArray\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"blitFramebuffer\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"clearBufferfi\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"clearBufferfv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"clearBufferiv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"clearBufferuiv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"clientWaitSync\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"compressedTexImage3D\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"compressedTexSubImage3D\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"copyBufferSubData\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"copyTexSubImage3D\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"createQuery\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"createSampler\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"createTransformFeedback\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"createVertexArray\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"deleteQuery\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"deleteSampler\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"deleteSync\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"deleteTransformFeedback\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"deleteVertexArray\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"drawArraysInstanced\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"drawBuffers\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"drawElementsInstanced\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"drawRangeElements\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"endQuery\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"endTransformFeedback\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"fenceSync\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"framebufferTextureLayer\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getActiveUniformBlockName\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getActiveUniformBlockParameter\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getActiveUniforms\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getBufferSubData\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getFragDataLocation\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getIndexedParameter\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getInternalformatParameter\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getQuery\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getQueryParameter\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getSamplerParameter\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getSyncParameter\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getTransformFeedbackVarying\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getUniformBlockIndex\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"getUniformIndices\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"invalidateFramebuffer\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"invalidateSubFramebuffer\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"isQuery\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"isSampler\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"isSync\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"isTransformFeedback\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"isVertexArray\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"pauseTransformFeedback\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"readBuffer\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"renderbufferStorageMultisample\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"resumeTransformFeedback\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"samplerParameterf\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"samplerParameteri\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"texImage3D\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"texStorage2D\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"texStorage3D\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"texSubImage3D\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"transformFeedbackVaryings\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniform1ui\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniform1uiv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniform2ui\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniform2uiv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniform3ui\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniform3uiv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniform4ui\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniform4uiv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniformBlockBinding\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniformMatrix2x3fv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniformMatrix2x4fv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniformMatrix3x2fv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniformMatrix3x4fv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniformMatrix4x2fv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"uniformMatrix4x3fv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"vertexAttribDivisor\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"vertexAttribI4i\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"vertexAttribI4iv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"vertexAttribI4ui\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"vertexAttribI4uiv\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"vertexAttribIPointer\"\",\"\"supported\"\":true},{\"\"name\"\":\"\"waitSync\"\",\"\"supported\"\":true}]\",16\r\n\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/browser/browser-import",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "browser",
+                "browser-import"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Обновить прокси",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "var key = \"proxyId\";",
+                  "var value = pm.response.json().id;",
+                  "pm.collectionVariables.set(key, value);"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": false,
+            "followRedirects": true,
+            "protocolVersion": "auto",
+            "strictSSL": false
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"mode\": \"http\",\r\n  \"id\": \"6b083965a8fef97d3e9e7fb8\",\r\n  \"host\": \"geo.floppydata.com\",\r\n  \"port\": 10080,\r\n  \"username\": \"xxqeKOtw22uCPJl2\",\r\n  \"password\": \"z4knEYnPSoNdWhPT\",\r\n  \"customName\": \"France_Diploma_Test\",\r\n  \"notes\": \"Updated via API autotest\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/proxy/6b083965a8fef97d3e9e7fb8",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proxy",
+                "6b083965a8fef97d3e9e7fb8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удаление тега",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tags/6b1916ed288a608b3e7518ae",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tags",
+                "6b1916ed288a608b3e7518ae"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удалить папку",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/folders/folder?name=ТЕСТОВАЯ ПАПКА",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "folders",
+                "folder"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "ТЕСТОВАЯ ПАПКА"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Негативные тест-кейсы",
+      "item": [
+        {
+          "name": "Получить актуальный user-agent (без os)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/browser/latest-useragent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "browser",
+                "latest-useragent"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Массовое изменение имён профилей (несуществующий Id)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n{\r\n    \"profileId\": \"000000000000000000000000\",\r\n    \"name\": \"Test_Invalid_ID\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/browser/name/many",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "browser",
+                "name",
+                "many"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Обновить прокси с невалидным id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"mode\": \"http\",\r\n  \"id\": \"6b083965a8fef97d3e9e7fb8\",\r\n  \"host\": \"geo.floppydata.com\",\r\n  \"port\": 10080,\r\n  \"username\": \"xxqeKOtw22uCPJl2\",\r\n  \"password\": \"z4knEYnPSoNdWhPT\",\r\n  \"customName\": \"France_Diploma_Test\",\r\n  \"notes\": \"Updated via API autotest\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/proxy/{id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "proxy",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Удаление папки с неверным URL-путём",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/folders/folders?name=ТЕСТОВАЯ ПАПКА",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "folders",
+                "folders"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "ТЕСТОВАЯ ПАПКА"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "proxyId",
+      "value": ""
+    }
+  ]
+}
