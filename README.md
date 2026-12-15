@@ -8,7 +8,7 @@ QA Manual Portfolio – Анастасия Котовская
 - API-тестирование: (GET, POST, PUT, DELETE), JSON, REST.
 - Тестовая документация: тест-кейсы, чек-листы, баг-репорты.
 - SQL: простые запросы (SELECT, WHERE, JOIN, GROUP BY) для проверки данных.
-- Автоматизация тестирования (базовое знакомство, в процессе изучения): запуск готовых UI-тестов (Python, Pytest, Playwright) и анализ отчётов в Allure Report.
+- Автоматизация тестирования (базовое знакомство, в процессе изучения): запуск готовых API- и UI-тестов (Python, Pytest, Requests, Selenium WebDriver) и анализ отчётов в Allure Report.
 
 Инструменты: TestIt, TestRail, Jira, Yozhka, Miro, GitHub, DevTools, Postman, SOAP (SoapUI), PostgreSQL, Allure Report.
 
