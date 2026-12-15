@@ -16,8 +16,8 @@ QA Manual Portfolio – Анастасия Котовская
 Структура репозитория:
 
 • diploma-gologin/ — дипломный проект (GoLogin):
-	• API-TEST/ — коллекция Postman (JSON) и скриншоты проверок.
-	• BUG-REPORTS/ — баг-репорты из Яндекс.Трекера.
+	• API-TEST/ — коллекция Postman (JSON).
+	• BUG-REPORTS/ — баг-репорты из Yozhka.
 	• CHECKLIST/ — чек-листы (функциональные, нефункциональные).
 	• DOCS/ — презентация и отчётная документация.
 	• TEST-CASES/ — тест-кейсы из Test IT.
